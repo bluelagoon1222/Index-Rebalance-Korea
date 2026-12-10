@@ -282,5 +282,27 @@ async function load(){
 $('#tabs').addEventListener('click',e=>{ const t=e.target.closest('.tab'); if(!t) return; tab=+t.dataset.i; renderTabs(); renderPanel(); });
 load();
 </script>
+<!-- sj-tour: 사용법 안내 (공용 /tour/tour.js) -->
+<script>
+window.SJ_TOUR={key:'index-rebalance',
+page:()=>{const b=document.querySelector('#tabs .tab.on');return b?'ix'+b.dataset.i:'ix0'},
+pages:{
+ix0:{label:'KOSPI 200',steps:[
+{sel:'#cal',k:'일정',h:'다가오는 정기변경',p:'규칙으로 계산한 정기변경·리뷰 일정입니다. 공휴일·거래소 공지에 따라 하루 정도 차이가 날 수 있습니다.'},
+{sel:'#tabs',k:'지수',h:'지수 탭',p:'KOSPI 200 · KOSDAQ 150 · FnGuide 반도체 TOP10을 바꿔 봅니다. 탭마다 처음 들어가면 짧은 안내가 나옵니다.'},
+{sel:'#panel .tiles',k:'요약',h:'지수 요약',p:'추종자금(실물 복제 ETF 순자산 합계), 구성종목 수, 예상 매수·매도 합계입니다.'},
+{sel:'#panel .aumbox',k:'가정',h:'추종자금 가정 바꾸기',p:'인덱스펀드·연금 등 ETF 밖의 추종자금을 더해 보려면 숫자(조원)를 올리세요. 모든 금액이 바로 다시 계산됩니다. [자동 집계값으로]를 누르면 되돌아갑니다.'},
+{sel:'#panel table',k:'후보',h:'편입 · 편출 후보 표',p:'시가총액 순위로 추정한 후보입니다 (실제 심사 기준과 다를 수 있음).',ul:['예상 수급 = 추종자금 × 예상 비중','거래대금 대비: 예상 수급 ÷ 최근 평균 거래대금. 1일 이상이면 주가 영향이 클 수 있음']},
+{sel:'.card .note',k:'한계',h:'읽는 법과 한계',p:'예상 수급 계산식, 추정의 한계, 데이터 출처가 정리돼 있습니다. 고객 안내 전 꼭 읽어 보세요.'}]},
+ix1:{label:'KOSDAQ 150',steps:[
+{sel:'#panel .tiles',k:'요약',h:'KOSDAQ 150 요약',p:'추종자금, 구성종목 수, 예상 매수·매도 합계입니다. 계산 방식은 KOSPI 200 탭과 같습니다.'},
+{sel:'#panel table',k:'후보',h:'편입 · 편출 후보',p:'시가총액 순위 기반 추정 후보와 예상 수급, 거래대금 대비 일수입니다.'}]},
+ix2:{label:'반도체 TOP10',steps:[
+{sel:'#panel .tiles',k:'요약',h:'Cap 리밸런싱 지수',p:'상위 종목 비중을 상한으로 되돌리는 지수입니다. 주가가 오른 대형주는 초과분만큼 팔리고, 그 금액이 하위 종목 매수로 갑니다.'},
+{sel:'#panel table',k:'비중',h:'현재 비중 → 목표 비중',p:'종목별 현재 비중, 목표 비중, 비중 변화와 예상 매수·매도 금액입니다. \'30% 초과\' 배지는 비중이 30%를 넘은 종목입니다.'}]}
+}};
+</script>
+<script src="/tour/tour.js?v=1" defer></script>
+<!-- /sj-tour -->
 </body>
 </html>
