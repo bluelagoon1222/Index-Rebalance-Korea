@@ -276,7 +276,7 @@
       },
       {
        "name": "OCI",
-       "code": null,
+       "code": "456040",
        "predicted": null,
        "pred_rank": null
       }
@@ -284,25 +284,25 @@
      "out": [
       {
        "name": "GS건설",
-       "code": null,
+       "code": "006360",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "세방전지",
-       "code": null,
+       "code": "004490",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "GKL",
-       "code": null,
+       "code": "114090",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "녹십자홀딩스",
-       "code": null,
+       "code": "005250",
        "predicted": null,
        "pred_rank": null
       }
@@ -739,37 +739,37 @@
      "out": [
       {
        "name": "성일하이텍",
-       "code": null,
+       "code": "365340",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "현대힘스",
-       "code": null,
+       "code": "460930",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "에코프로에이치엔",
-       "code": null,
+       "code": "383310",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "에코앤드림",
-       "code": null,
+       "code": "101360",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "골프존",
-       "code": null,
+       "code": "215000",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "콜마비앤에이치",
-       "code": null,
+       "code": "200130",
        "predicted": null,
        "pred_rank": null
       },
@@ -781,55 +781,55 @@
       },
       {
        "name": "메디톡스",
-       "code": null,
+       "code": "086900",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "원텍",
-       "code": null,
+       "code": "336570",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "바이넥스",
-       "code": null,
+       "code": "053030",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "미코",
-       "code": null,
+       "code": "059090",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "제우스",
-       "code": null,
+       "code": "079370",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "서울반도체",
-       "code": null,
+       "code": "046890",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "엠로",
-       "code": null,
+       "code": "058970",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "셀바스AI",
-       "code": null,
+       "code": "108860",
        "predicted": null,
        "pred_rank": null
       },
       {
        "name": "솔트룩스",
-       "code": null,
+       "code": "304100",
        "predicted": null,
        "pred_rank": null
       }
