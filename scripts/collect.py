@@ -36,6 +36,7 @@ import requests
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calendar_rules as CAL  # noqa: E402
 from indices import INDICES, strip_brand, EXCLUDE_ALWAYS  # noqa: E402
+import results as RESULTS  # noqa: E402
 
 KST = dt.timezone(dt.timedelta(hours=9))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -639,6 +640,20 @@ def main():
     }
     save_json(os.path.join(DATA, "latest.json"), latest, compact=True)
     save_json(os.path.join(DATA, "state.json"), state, compact=True)
+
+    # 정기변경 '변경 결과': 구성종목 변화 기록 + 거래소 확정 명단과 대조 (실패해도 본 산출물에는 영향 없음)
+    try:
+        rr = RESULTS.Recorder(DATA)
+        for rec in out_indices:
+            cfg = next((i for i in INDICES if i["key"] == rec["key"]), None)
+            if cfg:
+                rr.observe(cfg, today.isoformat(), rec)
+        by_name = {RESULTS.norm(u.get("name")): {"code": c} for c, u in raw_universe.items() if u.get("name")}
+        idxs = [{**i, "etf_name": next((r.get("etf_name") for r in out_indices if r["key"] == i["key"]), None)}
+                for i in INDICES]
+        rr.save_all(rr.build(idxs, today, by_name))
+    except Exception as e:  # noqa
+        log("results failed:", e)
     status.update({"finished": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
                    "minutes": round(elapsed_min(), 1), "universe": len(universe),
                    "universe_raw": len(raw_universe),

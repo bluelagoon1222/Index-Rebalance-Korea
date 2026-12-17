@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지수 정기변경 CHECK — 편입·편출 후보와 패시브 수급 추정</title>
-<meta name="description" content="KOSPI200·코스닥150 정기변경 편입·편출 후보와 FnGuide 반도체TOP10 Cap 리밸런싱에 따른 패시브 예상 매수·매도 금액을 거래대금 대비 일수까지 매일 자동 산출합니다.">
+<meta name="description" content="KOSPI200·코스닥150 정기변경 편입·편출 후보·확정 결과와 FnGuide 반도체TOP10 Cap 리밸런싱에 따른 패시브 예상 매수·매도 금액을 거래대금 대비 일수까지 매일 자동 산출합니다.">
 <style>
 :root{
   --bg:#f5f6f8; --card:#fff; --line:#e3e6ea; --text:#15181d; --muted:#5b6470; --faint:#8a929c;
@@ -102,13 +102,48 @@ footer{font-size:12.5px;color:var(--faint);margin-top:16px;line-height:1.6}
   td.sec{display:block} td.sec:before{display:none}
   .hide-m{display:none!important}
 }
+/* 후보 / 변경 결과 전환 */
+.subtabs{display:flex;gap:0;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;width:fit-content;max-width:100%}
+.subtab{border:0;background:#fff;padding:9px 16px;font-size:14px;cursor:pointer;color:var(--muted);border-right:1px solid var(--line)}
+.subtab:last-child{border-right:0}
+.subtab.on{background:var(--accent);color:#fff;font-weight:700}
+.subtab .new{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;background:var(--sell);color:#fff;border-radius:999px;padding:0 6px;vertical-align:1px}
+.subtab.on .new{background:#fff;color:var(--accent)}
+.rd{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:#fff}
+.rd>summary{cursor:pointer;list-style:none}
+.rd>summary::-webkit-details-marker{display:none}
+.rdh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
+.rdh b{font-size:16.5px;color:var(--navy)}
+.rdh .dates{color:var(--muted);font-size:13px}
+.rdh .tog{margin-left:auto;color:var(--faint);font-size:12.5px}
+.rd[open] .tog .c{display:none} .rd:not([open]) .tog .o{display:none}
+.b-ok{background:var(--navy-soft);color:var(--navy)}
+.b-est{background:var(--warn-bg);color:var(--warn)}
+.b-pend{background:var(--gray-bg);color:var(--gray)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.two h3{font-size:14px;margin:0 0 6px}
+.two h3 .n{font-weight:800}
+.yes{color:var(--buy);font-weight:700} .no{color:var(--faint)} .warnc{color:var(--warn);font-weight:700}
+.rtile{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.src{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+.empty{padding:16px;text-align:center;color:var(--muted);font-size:14px;background:var(--bg);border-radius:9px}
+@media (max-width:1100px){.rtile{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.two{grid-template-columns:1fr}.subtab{padding:9px 11px;font-size:13.5px}
+  .rtab thead{display:block}
+  .rtab thead tr{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4px;padding:0 8px}
+  .rtab thead th{display:block;background:none;border:0;padding:2px 0;text-align:left;position:static}
+  .rtab tbody tr{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4px;align-items:center;padding:6px 8px;margin-bottom:4px;border-radius:8px}
+  .rtab td{display:block;padding:0;font-size:12.5px}
+  .rtab td:before{display:none}
+  .rtab td.nm{font-size:14px;margin:0}
+  .rtab td.nm .c{display:block;margin-left:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>지수 정기변경 <span>CHECK</span></h1>
-  <div class="sub">정기변경 편입·편출 후보와 Cap 리밸런싱에 따른 패시브 예상 수급</div>
+  <div class="sub">정기변경 편입·편출 후보와 Cap 리밸런싱에 따른 패시브 예상 수급 · 지난 회차 실제 편입·편출 결과</div>
   <div class="asof" id="asof">데이터 불러오는 중…</div>
   <span class="today-visits" hidden>오늘 —명</span>
 </header>
@@ -120,6 +155,7 @@ footer{font-size:12.5px;color:var(--faint);margin-top:16px;line-height:1.6}
 </div>
 
 <div class="tabs" id="tabs"></div>
+<div class="subtabs" id="subtabs"></div>
 <div id="panel"></div>
 
 <div class="card">
@@ -143,7 +179,7 @@ footer{font-size:12.5px;color:var(--faint);margin-top:16px;line-height:1.6}
 
 <script>
 const $=s=>document.querySelector(s);
-let D=null, tab=0;
+let D=null, R=null, tab=0, view=null;   // view: cand(다음 정기변경 후보) | result(변경 결과)
 const OV={};   // 사용자가 조정한 추종자금 (index key -> 원)
 
 function esc(s){return (s==null?"":String(s)).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -224,8 +260,112 @@ function rowsTable(ix){
     `<th class="${i<2?'l':''} ${i===8?'hide-m':''}">${t}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
+
+// ---------------- 변경 결과 (정기변경 적용 후 실제 편입·편출) ----------------
+function resOf(ix){ return R && R.indices ? R.indices[ix.key] : null; }
+function daysSince(d){ return Math.round((new Date(D.asof)-new Date(d))/864e5); }
+function recentRound(ix){
+  const r=resOf(ix); if(!r||!r.rounds.length) return null;
+  const x=r.rounds.find(x=>!x.pending); return x && daysSince(x.effective)<=30 ? x : null;
+}
+function defaultView(ix){ return recentRound(ix) ? 'result' : 'cand'; }
+function md(d){ return d? d.slice(5).replace('-','/') : '-'; }
+function ymdTxt(p){ return p? p.slice(0,4)+'-'+p.slice(4,6)+'-'+p.slice(6) : '-'; }
+
+function renderSub(){
+  const ix=D.indices[tab]; if(!ix){ $('#subtabs').innerHTML=''; return; }
+  const rr=recentRound(ix);
+  $('#subtabs').innerHTML=
+    `<button class="subtab ${view==='cand'?'on':''}" data-v="cand">${ix.cap?'리밸런싱 예상':'편입·편출 후보'} <span class="hide-m">(다음 정기변경 예상)</span></button>`+
+    `<button class="subtab ${view==='result'?'on':''}" data-v="result">변경 결과 <span class="hide-m">(실제 편입·편출)</span>${rr?'<span class="new">NEW</span>':''}</button>`;
+}
+
+function predCell(x,pred){
+  if(!pred) return '<span class="no">기록 없음</span>';
+  return x.predicted ? `<span class="yes">✓ 후보</span>${x.pred_rank?` <span class="faint">${x.pred_rank}위</span>`:''}` : '<span class="no">✗ 미예상</span>';
+}
+function etfCell(x,side,rd){
+  if(rd.pending) return '<span class="no">적용 전</span>';
+  if(x.etf_now==null) return '<span class="no">추적 전</span>';
+  if(side==='in') return x.etf_now ? `<span class="yes">✓ 보유</span> <span class="faint">${x.weight_now!=null?x.weight_now.toFixed(2)+'%':''}</span>` : '<span class="warnc">⚠ 미보유</span>';
+  return x.etf_now ? `<span class="warnc">⚠ 아직 보유</span> <span class="faint">${x.weight_now!=null?x.weight_now.toFixed(2)+'%':''}</span>` : '<span class="yes">✓ 제외됨</span>';
+}
+function sideTable(list,side,rd,pred){
+  if(!list.length) return '<div class="empty">없음</div>';
+  return `<div class="tablewrap"><table class="rtab"><thead><tr><th class="l">종목</th><th class="l">사전 예상</th><th class="l">ETF 반영(현재)</th></tr></thead><tbody>${
+    list.map(x=>`<tr><td class="l nm" data-l="종목"><b>${esc(x.name)}</b>${x.code?`<span class="c">${x.code}</span>`:''}</td>
+      <td class="l" data-l="사전 예상">${predCell(x,pred)}</td>
+      <td class="l" data-l="ETF 반영(현재)">${etfCell(x,side,rd)}</td></tr>`).join('')
+  }</tbody></table></div>`;
+}
+function weightsTable(w){
+  const rows=w.rows.slice().sort((a,b)=>(b.post??b.pre??0)-(a.post??a.pre??0));
+  return `<h3 style="font-size:14px;margin:12px 0 6px">비중 변화 <span class="muted" style="font-weight:400;font-size:12.5px">변경 전 ${ymdTxt(w.pre_pdf)} → 변경 후 ${ymdTxt(w.post_pdf)} · 대표 ETF 보유내역 [추정]</span></h3>
+  <div class="tablewrap"><table><thead><tr><th class="l">종목</th><th>변경 전</th><th>사이트 목표치</th><th>변경 후 실제</th><th>실제 변화</th></tr></thead><tbody>${
+    rows.map(r=>`<tr><td class="l nm" data-l="종목"><b>${esc(r.name)}</b>${r.code?`<span class="c">${r.code}</span>`:''}</td>
+      <td data-l="변경 전">${r.pre==null?'-':r.pre.toFixed(2)+'%'}</td>
+      <td data-l="사이트 목표치">${r.target==null?'-':r.target.toFixed(2)+'%'}</td>
+      <td data-l="변경 후 실제">${r.post==null?'-':r.post.toFixed(2)+'%'}</td>
+      <td data-l="실제 변화">${(r.pre!=null&&r.post!=null)?pct(r.post-r.pre,2):'-'}</td></tr>`).join('')
+  }</tbody></table></div>`;
+}
+function roundCard(rd,ix,open,res){
+  const pred=rd.prediction;
+  const st=rd.pending?'<span class="badge b-pend">발표 완료 · 적용 전</span>'
+    :(rd.status==='official'?'<span class="badge b-ok">[확정] 거래소 발표 명단</span>':'<span class="badge b-est">[추정] ETF 보유내역 변화</span>');
+  const ref=(l,side)=>l.filter(x=>x.etf_now!=null && (side==='in'?x.etf_now:!x.etf_now)).length;
+  const tracked=!rd.pending && [...rd.in,...rd.out].some(x=>x.etf_now!=null);
+  const tiles=`<div class="rtile">
+    <div class="tile"><div class="k">편입</div><div class="v buy">${rd.in.length}<small>종목</small></div><div class="d">${rd.status==='official'?'[확정]':'[추정]'}</div></div>
+    <div class="tile"><div class="k">편출</div><div class="v sell">${rd.out.length}<small>종목</small></div><div class="d">${rd.status==='official'?'[확정]':'[추정]'}</div></div>
+    <div class="tile"><div class="k">사이트 사전 예상 적중</div><div class="v">${pred?`${pred.hit_in+pred.hit_out}<small>/ ${rd.in.length+rd.out.length}</small>`:'-'}</div>
+      <div class="d">${pred?`편입 ${pred.hit_in}/${rd.in.length} · 편출 ${pred.hit_out}/${rd.out.length} (${md(pred.asof)} 후보 각 ${pred.n_in}개 기준)`:'사이트 운영 전 회차라 기록 없음'}</div></div>
+    <div class="tile"><div class="k">${esc(res.etf||'대표 ETF')} 반영</div><div class="v">${tracked?`${ref(rd.in,'in')+ref(rd.out,'out')}<small>/ ${rd.in.length+rd.out.length}</small>`:'-'}</div>
+      <div class="d">${tracked?'현재 보유내역 기준':(rd.pending?'적용일 이후 확인':'추적 시작 전 회차')}</div></div>
+  </div>`;
+  const extra=(rd.etf_only_in&&rd.etf_only_in.length)||(rd.etf_only_out&&rd.etf_only_out.length)
+    ? `<div class="banner" style="margin:10px 0 0">거래소 명단에는 없지만 같은 기간 ETF 보유내역에서 바뀐 종목: ${
+        rd.etf_only_in.length?'추가 '+rd.etf_only_in.map(esc).join(', '):''}${rd.etf_only_in.length&&rd.etf_only_out.length?' / ':''}${
+        rd.etf_only_out.length?'제외 '+rd.etf_only_out.map(esc).join(', '):''} (수시변경·상호변경 가능성)</div>`:'';
+  const lag=[...rd.out.filter(x=>x.etf_now===true).map(x=>x.name)];
+  const lagNote=(!rd.pending && lag.length)?`<div class="note" style="margin-top:8px">⚠ <b>${lag.map(esc).join(', ')}</b>: 지수에서는 편출됐지만 ${esc(res.etf||'대표 ETF')}가 아직 보유 중입니다(거래정지·매도 지연 등). 비중이 작으면 실제 수급 영향은 제한적입니다.</div>`:'';
+  const body=(rd.in.length||rd.out.length)?`<div class="two">
+      <div><h3><span class="badge b-in">편입</span> <span class="n">${rd.in.length}</span>종목</h3>${sideTable(rd.in,'in',rd,pred)}</div>
+      <div><h3><span class="badge b-out">편출</span> <span class="n">${rd.out.length}</span>종목</h3>${sideTable(rd.out,'out',rd,pred)}</div>
+    </div>`:'<div class="empty" style="margin-top:10px">구성종목 변화 없음 (비중만 조정)</div>';
+  return `<details class="rd" ${open?'open':''}>
+    <summary class="rdh"><b>${esc(rd.review)}</b>${st}
+      <span class="dates">발표 ${md(rd.announce)} · 적용 ${md(rd.effective)}${rd.pending?'':` (${daysSince(rd.effective)}일 전)`}</span>
+      <span class="tog"><span class="o">접기 ▲</span><span class="c">펼치기 ▼</span></span></summary>
+    ${tiles}${body}${extra}${lagNote}${rd.weights?weightsTable(rd.weights):''}
+    <div class="src">출처: ${esc(rd.source)}${rd.links&&rd.links.length?' · '+rd.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>`).join(' · '):''}</div>
+  </details>`;
+}
+function renderResults(){
+  const ix=D.indices[tab]; const res=resOf(ix);
+  let inner='';
+  if(!R){ inner='<div class="empty">변경 결과 파일(data/results.json)을 아직 불러올 수 없습니다. 다음 자동 수집 후 표시됩니다.</div>'; }
+  else if(!res||!res.rounds.length){
+    const ev=nextFor(ix.family);
+    inner=`<div class="empty">아직 기록된 정기변경 결과가 없습니다.${ev?` 다음 변경(<b>${ev.effective}</b>) 적용 후 대표 ETF 보유내역 변화로 자동 기록됩니다.`:''}</div>`;
+  } else inner=res.rounds.map((rd,i)=>roundCard(rd,ix,i===0,res)).join('');
+  $('#panel').innerHTML=`<div class="card">
+    <h2>${esc(ix.name)} 정기변경 결과 <small>지난 회차에 실제로 편입·편출된 종목 · 최신 회차가 위</small></h2>
+    ${inner}
+    <ul class="note" style="margin-top:6px">
+      <li><b>[확정]</b> 한국거래소가 발표한 명단입니다. <b>[추정]</b>은 공식 명단을 입력하기 전, 지수를 추종하는 대표 ETF(${esc((res&&res.etf)||ix.etf_name||'')}) 보유내역에서 사라지거나 새로 생긴 종목으로 잡은 결과입니다.</li>
+      <li><b>사전 예상</b>: 거래소 발표 전날까지 이 사이트가 띄웠던 편입·편출 후보(시가총액 순위 기준, 각 15개) 안에 있었는지입니다. 순위는 그날의 시가총액 순위입니다.</li>
+      <li><b>ETF 반영(현재)</b>: 지금 대표 ETF 보유내역에 그 종목이 있는지입니다. 편입 종목은 '보유', 편출 종목은 '제외됨'이 정상입니다.</li>
+    </ul>
+  </div>`;
+}
+
 function renderPanel(){
   const ix=D.indices[tab]; if(!ix){ $('#panel').innerHTML=''; return; }
+  if(view==null) view=defaultView(ix);
+  renderSub();
+  if(view==='result'){ renderResults(); return; }
+  const rr=recentRound(ix);
   const ev=nextFor(ix.family);
   const rows=ix.rows.map(r=>({...r,flow:flowOf(ix,r)}));
   const buy=rows.filter(r=>r.flow>0).reduce((s,r)=>s+r.flow,0);
@@ -242,6 +382,7 @@ function renderPanel(){
       <div class="tile"><div class="k">예상 매도 합계</div><div class="v sell">${eok(Math.abs(sell))}</div><div class="d">${rows.filter(r=>r.flow<0).length}종목</div></div>
     </div>
     ${(ix.unmatched&&ix.unmatched.length)?`<div class="banner" style="margin:-4px 0 12px">보유내역 중 <b>${ix.unmatched.map(esc).join(', ')}</b> ${ix.unmatched.length>1?'등 '+ix.unmatched.length+'종목':''}은 전종목 목록에서 이름을 찾지 못해 이 표에서 빠졌습니다. 최근 상장·상호변경·분할 종목일 수 있습니다.</div>`:''}
+    ${rr?`<div class="banner" style="margin:-4px 0 12px">${esc(rr.review)}이 <b>${rr.effective}</b>에 적용됐습니다. 실제 편입 ${rr.in.length}·편출 ${rr.out.length}종목은 <a href="#" id="go-res"><b>변경 결과</b></a> 탭에서 볼 수 있습니다.</div>`:''}
     ${ev?`<div class="note" style="margin:-4px 0 12px">다음 일정 · <b>${esc(ev.review)}</b> — 변경 적용 <b>${ev.effective}</b> (D−${ev.d_effective}), 발표 예상 ${ev.announce}. ${esc(ev.note||'')}</div>`:''}
     <div class="aumbox">
       <label for="aum">추종자금 가정</label>
@@ -258,11 +399,14 @@ function renderPanel(){
   const inp=$('#aum');
   inp.addEventListener('input',()=>{ const v=parseFloat(inp.value); OV[ix.key]=isFinite(v)&&v>0?v*1e12:null; if(OV[ix.key]==null) delete OV[ix.key]; renderPanel(); setTimeout(()=>$('#aum').focus(),0); });
   $('#aumreset').addEventListener('click',()=>{ delete OV[ix.key]; renderPanel(); });
+  const g=$('#go-res'); if(g) g.addEventListener('click',e=>{ e.preventDefault(); view='result'; renderPanel(); });
 }
 
 async function load(){
   let st=null;
   try{ st=await (await fetch('data/status.json?_='+Date.now())).json(); }catch(e){}
+  try{ const rr=await fetch('data/results.json?_='+Date.now()); if(rr.ok) R=await rr.json(); }catch(e){}
+  if(/^#result/.test(location.hash)) view='result';
   try{
     const r=await fetch('data/latest.json?_='+Date.now());
     if(!r.ok) throw new Error('latest.json '+r.status);
@@ -280,7 +424,8 @@ async function load(){
   $('#tdays').textContent=D.turnover_days||20;
   renderCal(); renderTabs(); renderPanel();
 }
-$('#tabs').addEventListener('click',e=>{ const t=e.target.closest('.tab'); if(!t) return; tab=+t.dataset.i; renderTabs(); renderPanel(); });
+$('#tabs').addEventListener('click',e=>{ const t=e.target.closest('.tab'); if(!t) return; tab=+t.dataset.i; view=null; renderTabs(); renderPanel(); });
+$('#subtabs').addEventListener('click',e=>{ const t=e.target.closest('.subtab'); if(!t) return; view=t.dataset.v; renderPanel(); });
 load();
 </script>
 <!-- sj-tour: 사용법 안내 (공용 /tour/tour.js) -->
@@ -291,6 +436,7 @@ pages:{
 ix0:{label:'KOSPI 200',steps:[
 {sel:'#cal',k:'일정',h:'다가오는 정기변경',p:'규칙으로 계산한 정기변경·리뷰 일정입니다. 공휴일·거래소 공지에 따라 하루 정도 차이가 날 수 있습니다.'},
 {sel:'#tabs',k:'지수',h:'지수 탭',p:'KOSPI 200 · KOSDAQ 150 · FnGuide 반도체 TOP10을 바꿔 봅니다. 탭마다 처음 들어가면 짧은 안내가 나옵니다.'},
+{sel:'#subtabs',k:'결과',h:'후보 ↔ 변경 결과',p:'[편입·편출 후보]는 다음 정기변경 예상, [변경 결과]는 지난 정기변경에서 실제로 편입·편출된 종목(거래소 확정 명단)과 사전 예상 적중 여부입니다. 변경 직후 30일 동안은 변경 결과가 먼저 열립니다.'},
 {sel:'#panel .tiles',k:'요약',h:'지수 요약',p:'추종자금(실물 복제 ETF 순자산 합계), 구성종목 수, 예상 매수·매도 합계입니다.'},
 {sel:'#panel .aumbox',k:'가정',h:'추종자금 가정 바꾸기',p:'인덱스펀드·연금 등 ETF 밖의 추종자금을 더해 보려면 숫자(조원)를 올리세요. 모든 금액이 바로 다시 계산됩니다. [자동 집계값으로]를 누르면 되돌아갑니다.'},
 {sel:'#panel table',k:'후보',h:'편입 · 편출 후보 표',p:'시가총액 순위로 추정한 후보입니다 (실제 심사 기준과 다를 수 있음).',ul:['예상 수급 = 추종자금 × 예상 비중','거래대금 대비: 예상 수급 ÷ 최근 평균 거래대금. 1일 이상이면 주가 영향이 클 수 있음']},

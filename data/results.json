@@ -1,0 +1,852 @@
+{
+ "generated": "2026-12-17",
+ "indices": {
+  "kospi200": {
+   "name": "KOSPI 200",
+   "family": "krx_regular",
+   "rounds": [
+    {
+     "review": "2026년 12월 정기변경",
+     "effective": "2026-12-11",
+     "announce": "2026-11-18",
+     "status": "official",
+     "pending": false,
+     "source": "한국거래소 발표 (2026-11-17 주가지수운영위원회 심의, 11-18 발표)",
+     "links": [
+      {
+       "title": "비즈워치 2026-11-19",
+       "url": "https://news.bizwatch.co.kr/article/market/2026/11/19/0032"
+      },
+      {
+       "title": "SAT경제",
+       "url": "https://sateconomy.co.kr/news/view/1065599014147355"
+      }
+     ],
+     "etf_observed": true,
+     "etf_window": [
+      "20261209",
+      "20261210"
+     ],
+     "in": [
+      {
+       "name": "두산퓨얼셀",
+       "code": "336260",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.0402
+      },
+      {
+       "name": "삼아알미늄",
+       "code": "006110",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.0201
+      },
+      {
+       "name": "한국쉘석유",
+       "code": "002960",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.0101
+      },
+      {
+       "name": "PI첨단소재",
+       "code": "178920",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.0101
+      },
+      {
+       "name": "가온전선",
+       "code": "000500",
+       "predicted": true,
+       "pred_rank": 79,
+       "etf_now": true,
+       "weight_now": 0.0503
+      },
+      {
+       "name": "일진전기",
+       "code": "103590",
+       "predicted": true,
+       "pred_rank": 126,
+       "etf_now": true,
+       "weight_now": 0.0604
+      },
+      {
+       "name": "대덕전자",
+       "code": "353200",
+       "predicted": true,
+       "pred_rank": 96,
+       "etf_now": true,
+       "weight_now": 0.1107
+      },
+      {
+       "name": "효성",
+       "code": "004800",
+       "predicted": true,
+       "pred_rank": 159,
+       "etf_now": true,
+       "weight_now": 0.0402
+      },
+      {
+       "name": "서울보증보험",
+       "code": "031210",
+       "predicted": true,
+       "pred_rank": 123,
+       "etf_now": true,
+       "weight_now": 0.0201
+      },
+      {
+       "name": "현대지에프홀딩스",
+       "code": "005440",
+       "predicted": true,
+       "pred_rank": 152,
+       "etf_now": true,
+       "weight_now": 0.0302
+      },
+      {
+       "name": "SK네트웍스",
+       "code": "001740",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.0201
+      }
+     ],
+     "out": [
+      {
+       "name": "지역난방공사",
+       "code": "071320",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "OCI",
+       "code": "456040",
+       "predicted": true,
+       "pred_rank": 285,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "대한유화",
+       "code": "006650",
+       "predicted": true,
+       "pred_rank": 258,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "TKG휴켐스",
+       "code": "069260",
+       "predicted": true,
+       "pred_rank": 279,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "코스모화학",
+       "code": "005420",
+       "predicted": true,
+       "pred_rank": 345,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "아세아",
+       "code": "002030",
+       "predicted": true,
+       "pred_rank": 314,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "율촌화학",
+       "code": "008730",
+       "predicted": true,
+       "pred_rank": 392,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "SK아이이테크놀로지",
+       "code": "361610",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "한화머시너리앤서비스홀딩스",
+       "code": null,
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "영풍",
+       "code": "000670",
+       "predicted": true,
+       "pred_rank": 273,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "한샘",
+       "code": "009240",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "대상",
+       "code": "001680",
+       "predicted": true,
+       "pred_rank": 254,
+       "etf_now": false,
+       "weight_now": null
+      }
+     ],
+     "etf_only_in": [],
+     "etf_only_out": [],
+     "prediction": {
+      "asof": "2026-11-17",
+      "n_in": 15,
+      "n_out": 15,
+      "hit_in": 6,
+      "hit_out": 8,
+      "missed_in": [
+       "맥쿼리인프라",
+       "GS건설",
+       "NHN",
+       "미래에셋생명",
+       "코리안리",
+       "케이뱅크",
+       "코리아써키트",
+       "롯데렌탈",
+       "SK가스"
+      ]
+     }
+    },
+    {
+     "review": "2026년 6월 정기변경",
+     "effective": "2026-06-12",
+     "announce": "2026-05-22",
+     "status": "official",
+     "pending": false,
+     "source": "한국거래소 발표 (2026-05-21 주가지수운영위원회 심의, 05-22 발표)",
+     "links": [
+      {
+       "title": "머니투데이 2026-05-22",
+       "url": "https://www.mt.co.kr/article/2026052216475197563"
+      },
+      {
+       "title": "비즈워치 2026-05-22",
+       "url": "https://news.bizwatch.co.kr/article/market/2026/05/22/0039"
+      }
+     ],
+     "etf_observed": false,
+     "etf_window": null,
+     "in": [
+      {
+       "name": "HD건설기계",
+       "code": "267270",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "DB하이텍",
+       "code": "000990",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "달바글로벌",
+       "code": "483650",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "OCI",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      }
+     ],
+     "out": [
+      {
+       "name": "GS건설",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "세방전지",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "GKL",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "녹십자홀딩스",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      }
+     ],
+     "etf_only_in": [],
+     "etf_only_out": []
+    }
+   ],
+   "tracking_since": "2026-09-09",
+   "etf": "KODEX 200"
+  },
+  "kosdaq150": {
+   "name": "KOSDAQ 150",
+   "family": "krx_regular",
+   "rounds": [
+    {
+     "review": "2026년 12월 정기변경",
+     "effective": "2026-12-11",
+     "announce": "2026-11-18",
+     "status": "official",
+     "pending": false,
+     "source": "한국거래소 발표 (2026-11-17 주가지수운영위원회 심의, 11-18 발표)",
+     "links": [
+      {
+       "title": "비즈워치 2026-11-19",
+       "url": "https://news.bizwatch.co.kr/article/market/2026/11/19/0032"
+      },
+      {
+       "title": "SAT경제",
+       "url": "https://sateconomy.co.kr/news/view/1065599014147355"
+      }
+     ],
+     "etf_observed": true,
+     "etf_window": [
+      "20261209",
+      "20261210"
+     ],
+     "in": [
+      {
+       "name": "이엔에프테크놀로지",
+       "code": "102710",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.2613
+      },
+      {
+       "name": "대한광통신",
+       "code": "010170",
+       "predicted": true,
+       "pred_rank": 24,
+       "etf_now": true,
+       "weight_now": 1.3163
+      },
+      {
+       "name": "스피어",
+       "code": "347700",
+       "predicted": true,
+       "pred_rank": 94,
+       "etf_now": true,
+       "weight_now": 0.6129
+      },
+      {
+       "name": "에스에이엠티",
+       "code": "031330",
+       "predicted": true,
+       "pred_rank": 100,
+       "etf_now": true,
+       "weight_now": 0.2311
+      },
+      {
+       "name": "GST",
+       "code": "083450",
+       "predicted": true,
+       "pred_rank": 95,
+       "etf_now": true,
+       "weight_now": 0.412
+      },
+      {
+       "name": "샘씨엔에스",
+       "code": "252990",
+       "predicted": true,
+       "pred_rank": 88,
+       "etf_now": true,
+       "weight_now": 0.201
+      },
+      {
+       "name": "씨엠티엑스",
+       "code": "388210",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.1809
+      },
+      {
+       "name": "티엘비",
+       "code": "356860",
+       "predicted": true,
+       "pred_rank": 77,
+       "etf_now": true,
+       "weight_now": 0.5225
+      },
+      {
+       "name": "아주IB투자",
+       "code": "027360",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.1608
+      },
+      {
+       "name": "제이에스링크",
+       "code": "127120",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.422
+      },
+      {
+       "name": "씨어스",
+       "code": "458870",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.3115
+      },
+      {
+       "name": "리브스메드",
+       "code": "491000",
+       "predicted": true,
+       "pred_rank": 91,
+       "etf_now": true,
+       "weight_now": 0.4421
+      },
+      {
+       "name": "알지노믹스",
+       "code": "476830",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.4924
+      },
+      {
+       "name": "동국제약",
+       "code": "086450",
+       "predicted": true,
+       "pred_rank": 68,
+       "etf_now": true,
+       "weight_now": 0.4321
+      },
+      {
+       "name": "큐리언트",
+       "code": "115180",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.4622
+      },
+      {
+       "name": "에이프릴바이오",
+       "code": "397030",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": true,
+       "weight_now": 0.211
+      }
+     ],
+     "out": [
+      {
+       "name": "동화기업",
+       "code": "025900",
+       "predicted": true,
+       "pred_rank": 278,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "유진로봇",
+       "code": "056080",
+       "predicted": true,
+       "pred_rank": 228,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "엔켐",
+       "code": "348370",
+       "predicted": true,
+       "pred_rank": 218,
+       "etf_now": true,
+       "weight_now": 0.0904
+      },
+      {
+       "name": "아이쓰리시스템",
+       "code": "214430",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "가온칩스",
+       "code": "399720",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "네오셈",
+       "code": "253590",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "이녹스첨단소재",
+       "code": "272290",
+       "predicted": true,
+       "pred_rank": 235,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "넥스틴",
+       "code": "348210",
+       "predicted": true,
+       "pred_rank": 276,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "카페24",
+       "code": "042000",
+       "predicted": true,
+       "pred_rank": 221,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "한컴",
+       "code": "030520",
+       "predicted": true,
+       "pred_rank": 213,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "시노펙스",
+       "code": "025320",
+       "predicted": true,
+       "pred_rank": 234,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "씨앤씨인터내셔널",
+       "code": "352480",
+       "predicted": true,
+       "pred_rank": 300,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "지아이이노베이션",
+       "code": "358570",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "젬백스",
+       "code": "082270",
+       "predicted": false,
+       "pred_rank": null,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "큐렉소",
+       "code": "060280",
+       "predicted": true,
+       "pred_rank": 262,
+       "etf_now": false,
+       "weight_now": null
+      },
+      {
+       "name": "데브시스터즈",
+       "code": "194480",
+       "predicted": true,
+       "pred_rank": 553,
+       "etf_now": false,
+       "weight_now": null
+      }
+     ],
+     "etf_only_in": [],
+     "etf_only_out": [],
+     "prediction": {
+      "asof": "2026-11-17",
+      "n_in": 15,
+      "n_out": 15,
+      "hit_in": 8,
+      "hit_out": 11,
+      "missed_in": [
+       "메지온",
+       "파두",
+       "인제니아테라퓨틱스(Reg.S)",
+       "티에프이",
+       "코오롱티슈진",
+       "케이아이엔엑스",
+       "엑시콘"
+      ]
+     }
+    },
+    {
+     "review": "2026년 6월 정기변경",
+     "effective": "2026-06-12",
+     "announce": "2026-05-22",
+     "status": "official",
+     "pending": false,
+     "source": "한국거래소 발표 (2026-05-21 주가지수운영위원회 심의, 05-22 발표)",
+     "links": [
+      {
+       "title": "머니투데이 2026-05-22",
+       "url": "https://www.mt.co.kr/article/2026052216475197563"
+      },
+      {
+       "title": "비즈워치 2026-05-22",
+       "url": "https://news.bizwatch.co.kr/article/market/2026/05/22/0039"
+      }
+     ],
+     "etf_observed": false,
+     "etf_window": null,
+     "in": [
+      {
+       "name": "삼표시멘트",
+       "code": "038500",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "에이치브이엠",
+       "code": "295310",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "현대무벡스",
+       "code": "319400",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "쎄트렉아이",
+       "code": "099320",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "휴림로봇",
+       "code": "090710",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "비츠로셀",
+       "code": "082920",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "삼현",
+       "code": "437730",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "한라캐스트",
+       "code": "125490",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "오름테라퓨틱",
+       "code": "475830",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "미래에셋벤처투자",
+       "code": "100790",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "원익홀딩스",
+       "code": "030530",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "성호전자",
+       "code": "043260",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "아이티센글로벌",
+       "code": "124500",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "브이엠",
+       "code": "089970",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "로보스타",
+       "code": "090360",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "기가비스",
+       "code": "420770",
+       "predicted": null,
+       "pred_rank": null
+      }
+     ],
+     "out": [
+      {
+       "name": "성일하이텍",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "현대힘스",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "에코프로에이치엔",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "에코앤드림",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "골프존",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "콜마비앤에이치",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "동국제약",
+       "code": "086450",
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "메디톡스",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "원텍",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "바이넥스",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "미코",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "제우스",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "서울반도체",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "엠로",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "셀바스AI",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      },
+      {
+       "name": "솔트룩스",
+       "code": null,
+       "predicted": null,
+       "pred_rank": null
+      }
+     ],
+     "etf_only_in": [],
+     "etf_only_out": []
+    }
+   ],
+   "tracking_since": "2026-09-09",
+   "etf": "KODEX 코스닥150"
+  },
+  "semi_top10": {
+   "name": "FnGuide 반도체 TOP10",
+   "family": "fnguide_sector",
+   "rounds": [],
+   "tracking_since": "2026-09-09",
+   "etf": "TIGER 반도체TOP10"
+  }
+ }
+}

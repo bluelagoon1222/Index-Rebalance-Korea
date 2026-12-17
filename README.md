@@ -16,6 +16,16 @@ Cap 리밸런싱의 예상 매수·매도 금액을 매일 자동으로 산출�
 | 지수 탭 | 추종자금·구성종목 수·예상 매수/매도 합계, 추종자금 가정 조절 입력 |
 | 편입·편출 후보 | 시총 순위, 경계선 대비 여유, 예상 비중, 예상 수급, 거래대금 대비 일수 |
 | Cap 리밸런싱 | 현재 비중 대 목표 비중, 되돌림에 따른 종목별 매도·매수 예상 금액 |
+| 변경 결과 | 지수별 지난 정기변경의 실제 편입·편출 종목, 사전 예상 적중 여부, 대표 ETF 반영 여부 (적용 후 30일간 먼저 열림) |
+
+## 변경 결과 탭
+
+- **[확정]** `data/official_changes.json` 에 적은 한국거래소 발표 명단. 발표가 나오면 회차를 하나 추가합니다
+  (review·announce·effective·source·links·in·out, 종목명은 발표 표기 그대로, 코드는 수집 때 자동 부착).
+- **[추정]** 명단을 넣지 않은 회차는 대표 ETF 보유내역의 구성종목 변화(변경일 −4~+3영업일)로 자동 기록합니다.
+- 사전 예상은 발표일 전날까지 화면에 띄웠던 후보(각 15개)를 회차별로 동결해 두고 실제 명단과 비교합니다.
+- 자동 파일: `members.json`(마지막 구성), `changes_log.json`(변화 이력), `predictions.json`(사전 예상·비중 스냅샷), `results.json`(화면용).
+  모두 지워도 `python scripts/backfill_results.py` 로 git 이력에서 다시 만들 수 있습니다.
 
 ## 산출 방법
 
@@ -44,6 +54,9 @@ data/latest.json              화면이 읽는 산출물 (자동 생성)
 data/status.json              마지막 실행 요약 (자동 생성)
 data/state.json               순위 스냅샷 (자동 생성, 삭제해도 재생성)
 scripts/collect.py            수집·산출 스크립트
+scripts/results.py            정기변경 결과 기록·대조 (collect.py가 호출)
+scripts/backfill_results.py   git 이력으로 결과 기록 재생성
+data/official_changes.json    거래소 확정 명단 (사람이 추가)
 scripts/indices.py            추적 지수와 대표 ETF·Cap 규칙 설정
 scripts/calendar_rules.py     정기변경 일정 계산 규칙과 휴장일
 scripts/make_sample.py        화면 확인용 샘플 데이터 생성
