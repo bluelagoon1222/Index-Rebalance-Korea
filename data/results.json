@@ -355,7 +355,7 @@
        "predicted": true,
        "pred_rank": 24,
        "etf_now": true,
-       "weight_now": 1.3163
+       "weight_now": 1.2864
       },
       {
        "name": "스피어",
@@ -363,7 +363,7 @@
        "predicted": true,
        "pred_rank": 94,
        "etf_now": true,
-       "weight_now": 0.6129
+       "weight_now": 0.6131
       },
       {
        "name": "에스에이엠티",
@@ -371,7 +371,7 @@
        "predicted": true,
        "pred_rank": 100,
        "etf_now": true,
-       "weight_now": 0.2311
+       "weight_now": 0.2312
       },
       {
        "name": "GST",
@@ -379,7 +379,7 @@
        "predicted": true,
        "pred_rank": 95,
        "etf_now": true,
-       "weight_now": 0.412
+       "weight_now": 0.402
       },
       {
        "name": "샘씨엔에스",
@@ -395,7 +395,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.1809
+       "weight_now": 0.1709
       },
       {
        "name": "티엘비",
@@ -403,7 +403,7 @@
        "predicted": true,
        "pred_rank": 77,
        "etf_now": true,
-       "weight_now": 0.5225
+       "weight_now": 0.5226
       },
       {
        "name": "아주IB투자",
@@ -419,7 +419,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.422
+       "weight_now": 0.3719
       },
       {
        "name": "씨어스",
@@ -427,7 +427,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.3115
+       "weight_now": 0.3216
       },
       {
        "name": "리브스메드",
@@ -435,7 +435,7 @@
        "predicted": true,
        "pred_rank": 91,
        "etf_now": true,
-       "weight_now": 0.4421
+       "weight_now": 0.4322
       },
       {
        "name": "알지노믹스",
@@ -443,7 +443,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.4924
+       "weight_now": 0.4824
       },
       {
        "name": "동국제약",
@@ -451,7 +451,7 @@
        "predicted": true,
        "pred_rank": 68,
        "etf_now": true,
-       "weight_now": 0.4321
+       "weight_now": 0.4221
       },
       {
        "name": "큐리언트",
@@ -459,7 +459,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.4622
+       "weight_now": 0.5126
       },
       {
        "name": "에이프릴바이오",
@@ -467,7 +467,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.211
+       "weight_now": 0.2111
       }
      ],
      "out": [
@@ -493,7 +493,7 @@
        "predicted": true,
        "pred_rank": 218,
        "etf_now": true,
-       "weight_now": 0.0904
+       "weight_now": 0.0905
       },
       {
        "name": "아이쓰리시스템",
