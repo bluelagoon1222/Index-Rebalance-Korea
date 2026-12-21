@@ -1,17 +1,18 @@
 {
  "ok": true,
  "message": "",
- "started": "2026-12-19 00:56 KST",
- "finished": "2026-12-19 00:58 KST",
- "minutes": 1.8,
- "universe": 2537,
- "universe_raw": 3885,
+ "started": "2026-12-21 11:12 KST",
+ "finished": "2026-12-21 11:13 KST",
+ "minutes": 1.6,
+ "universe": 2534,
+ "universe_raw": 3881,
  "unmatched": {
   "kospi200": [
    "삼성에피스홀딩스"
   ],
   "kosdaq150": [
-   "에임드바이오"
+   "에임드바이오",
+   "동국제약"
   ]
  },
  "indices": 3,

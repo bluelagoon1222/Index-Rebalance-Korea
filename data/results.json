@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-21",
  "indices": {
   "kospi200": {
    "name": "KOSPI 200",
@@ -74,7 +74,7 @@
        "predicted": true,
        "pred_rank": 126,
        "etf_now": true,
-       "weight_now": 0.0604
+       "weight_now": 0.0603
       },
       {
        "name": "대덕전자",
@@ -82,7 +82,7 @@
        "predicted": true,
        "pred_rank": 96,
        "etf_now": true,
-       "weight_now": 0.1107
+       "weight_now": 0.1106
       },
       {
        "name": "효성",
@@ -106,7 +106,7 @@
        "predicted": true,
        "pred_rank": 152,
        "etf_now": true,
-       "weight_now": 0.0302
+       "weight_now": 0.0201
       },
       {
        "name": "SK네트웍스",
@@ -347,7 +347,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.2613
+       "weight_now": 0.2522
       },
       {
        "name": "대한광통신",
@@ -355,7 +355,7 @@
        "predicted": true,
        "pred_rank": 24,
        "etf_now": true,
-       "weight_now": 1.2864
+       "weight_now": 1.2608
       },
       {
        "name": "스피어",
@@ -363,7 +363,7 @@
        "predicted": true,
        "pred_rank": 94,
        "etf_now": true,
-       "weight_now": 0.6131
+       "weight_now": 0.6254
       },
       {
        "name": "에스에이엠티",
@@ -371,7 +371,7 @@
        "predicted": true,
        "pred_rank": 100,
        "etf_now": true,
-       "weight_now": 0.2312
+       "weight_now": 0.2219
       },
       {
        "name": "GST",
@@ -379,7 +379,7 @@
        "predicted": true,
        "pred_rank": 95,
        "etf_now": true,
-       "weight_now": 0.402
+       "weight_now": 0.3934
       },
       {
        "name": "샘씨엔에스",
@@ -387,7 +387,7 @@
        "predicted": true,
        "pred_rank": 88,
        "etf_now": true,
-       "weight_now": 0.201
+       "weight_now": 0.2017
       },
       {
        "name": "씨엠티엑스",
@@ -395,7 +395,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.1709
+       "weight_now": 0.1715
       },
       {
        "name": "티엘비",
@@ -403,7 +403,7 @@
        "predicted": true,
        "pred_rank": 77,
        "etf_now": true,
-       "weight_now": 0.5226
+       "weight_now": 0.5245
       },
       {
        "name": "아주IB투자",
@@ -411,7 +411,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.1608
+       "weight_now": 0.1513
       },
       {
        "name": "제이에스링크",
@@ -419,7 +419,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.3719
+       "weight_now": 0.3934
       },
       {
        "name": "씨어스",
@@ -427,7 +427,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.3216
+       "weight_now": 0.3631
       },
       {
        "name": "리브스메드",
@@ -435,7 +435,7 @@
        "predicted": true,
        "pred_rank": 91,
        "etf_now": true,
-       "weight_now": 0.4322
+       "weight_now": 0.4136
       },
       {
        "name": "알지노믹스",
@@ -443,7 +443,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.4824
+       "weight_now": 0.5245
       },
       {
        "name": "동국제약",
@@ -451,7 +451,7 @@
        "predicted": true,
        "pred_rank": 68,
        "etf_now": true,
-       "weight_now": 0.4221
+       "weight_now": null
       },
       {
        "name": "큐리언트",
@@ -459,7 +459,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.5126
+       "weight_now": 0.5346
       },
       {
        "name": "에이프릴바이오",
@@ -467,7 +467,7 @@
        "predicted": false,
        "pred_rank": null,
        "etf_now": true,
-       "weight_now": 0.2111
+       "weight_now": 0.232
       }
      ],
      "out": [
@@ -493,7 +493,7 @@
        "predicted": true,
        "pred_rank": 218,
        "etf_now": true,
-       "weight_now": 0.0905
+       "weight_now": 0.0908
       },
       {
        "name": "아이쓰리시스템",
@@ -775,7 +775,7 @@
       },
       {
        "name": "동국제약",
-       "code": "086450",
+       "code": null,
        "predicted": null,
        "pred_rank": null
       },
