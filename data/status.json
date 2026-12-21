@@ -1,11 +1,11 @@
 {
  "ok": true,
  "message": "",
- "started": "2026-12-21 11:12 KST",
- "finished": "2026-12-21 11:13 KST",
- "minutes": 1.6,
- "universe": 2534,
- "universe_raw": 3881,
+ "started": "2026-12-22 04:26 KST",
+ "finished": "2026-12-22 04:31 KST",
+ "minutes": 5.4,
+ "universe": 2537,
+ "universe_raw": 3885,
  "unmatched": {
   "kospi200": [
    "삼성에피스홀딩스"
@@ -16,5 +16,9 @@
   ]
  },
  "indices": 3,
- "stale": []
+ "stale": [
+  "kospi200",
+  "kosdaq150",
+  "semi_top10"
+ ]
 }
