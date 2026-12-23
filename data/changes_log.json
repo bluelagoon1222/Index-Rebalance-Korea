@@ -289,6 +289,25 @@
      "weight": 0.0402
     }
    ]
+  },
+  {
+   "seen": "2026-12-23",
+   "pdf_before": "20261221",
+   "pdf_after": "20261222",
+   "in": [
+    {
+     "name": "DK센텔리안",
+     "code": "086450",
+     "weight": 0.4119
+    }
+   ],
+   "out": [
+    {
+     "name": "동국제약",
+     "code": null,
+     "weight": null
+    }
+   ]
   }
  ]
 }
