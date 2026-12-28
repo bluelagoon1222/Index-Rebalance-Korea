@@ -1,11 +1,11 @@
 {
  "ok": true,
  "message": "",
- "started": "2026-12-28 11:52 KST",
- "finished": "2026-12-28 11:54 KST",
+ "started": "2026-12-29 05:19 KST",
+ "finished": "2026-12-29 05:20 KST",
  "minutes": 1.7,
- "universe": 2536,
- "universe_raw": 3884,
+ "universe": 2538,
+ "universe_raw": 3886,
  "unmatched": {
   "kospi200": [
    "삼성에피스홀딩스"
